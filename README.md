@@ -16,7 +16,7 @@ Turns the Kindle into just your library: no Home, no store, no bottom bar. Amazo
 | One-boot trial | Confirmed on the Kindle |
 | "All" button that clears the filters | Simulated, not confirmed on the Kindle |
 | Keep, remove, emergency switch and updating over a kept version | Confirmed in the simulator only |
-| Delete on-device documents without confirmation | Included, not confirmed on the Kindle |
+| Delete on-device documents without confirmation | Confirmed on the Kindle |
 
 > **Warning:** with this patch, "Permanently delete" may delete without asking.
 
