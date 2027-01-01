@@ -1,0 +1,14 @@
+# Amazon's app, original or patched: not distributed
+*.hbc
+*.hasm
+*.mo
+*.so*
+# Personal library and device data
+*.db
+*.sql
+*.json
+*.log
+*.gz
+*.jpg
+*.png
+__pycache__/
