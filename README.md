@@ -14,7 +14,7 @@ Turns the Kindle into just your library: no Home, no store, no bottom bar. Amazo
 | Covers without the three dots or the downloaded mark (long press opens the menu) | Confirmed on the Kindle |
 | A cover image for one collection (optional) | Confirmed on the Kindle |
 | One-boot trial | Confirmed on the Kindle |
-| "All" button that clears the filters | Simulated, not confirmed on the Kindle |
+| "All" button that clears the filters | Confirmed on the Kindle |
 | Keep, remove, emergency switch and updating over a kept version | Confirmed in the simulator only |
 | Delete on-device documents without confirmation | Included, not confirmed on the Kindle |
 
