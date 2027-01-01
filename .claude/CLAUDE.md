@@ -30,10 +30,14 @@ Log: `/var/local/kindle-interface/interface.log`, copied to `kindle-interface/in
 
 ## Map
 
-- `build.sh`: chains the three patches and requires the exact result.
+- `build.sh`: chains the patches and requires the exact result.
 - `patches/1_library_only.py`: starts in the library; no bottom bar, store button or collection popup.
 - `patches/2_store_gap.py`: the search bar takes the store button's space.
-- `patches/3_delete_without_asking.py`: skips the delete confirmation and appends the final SHA-1 footer.
+- `patches/3_design.py`: clean covers; Read / Unread always in the header.
+- `patches/4_all_button.py`: "All" button in the header.
+- `patches/5_folder_cover.py`: optional cover for one collection.
+- `patches/hbcedit.py`: editing helpers shared by 3, 4 and 5.
+- `patches/6_delete_without_asking.py`: must run last; skips the delete confirmation and appends the final SHA-1 footer.
 - `patches/hbcgrow.py`: inserts Hermes v84 instructions and relocates the function.
 - `kindle/interface.sh`: engine; `ORIG` and `PATCHED` are the accepted hashes.
 

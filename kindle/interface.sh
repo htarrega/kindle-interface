@@ -13,7 +13,7 @@ JOB=$R/etc/upstart/kindle-interface.conf
 LOG=$V/interface.log
 FB=$R/mnt/us/extensions/custom-screensaver/bin/fbink_hf
 ORIG=789c66aaeb37550042ca59e055a6d3ef2e849a49a31b017afcaaf9d93d8d8c48
-PATCHED=5661dcf5fcbd0779353ddac83ec7c9ff2ce829cb3e7471ece9b7626810da3180
+PATCHED=e714181ad8a39f37fd95dcde50cc43f39631d8935cd22dccd6b926dd3eee5141
 
 log() { echo "$(date '+%Y-%m-%d %H:%M:%S') $*" >> "$LOG"; }
 say() { log "$1"; [ -x "$FB" ] && "$FB" -q -c -m -M -S 4 "$1" >/dev/null 2>&1; }
@@ -58,12 +58,13 @@ install_job() {
 
 try_it() {
     mkdir -p "$V" || exit 1
-    if mounted; then
+    if mounted && [ "$(sha "$T")" = "$PATCHED" ]; then
         echo always > "$MODE" && finish "Kindle interface KEPT" 0
         finish "Could not keep it"
     fi
     say "Preparing Kindle interface"
-    [ "$(sha "$T")" = "$ORIG" ] || finish "Other version. No changes"
+    # With an older patch mounted, $T is not the original; do_mount checks it on the next boot.
+    mounted || [ "$(sha "$T")" = "$ORIG" ] || finish "Other version. No changes"
     if [ "$(sha "$P")" != "$PATCHED" ]; then
         cp "$U/KPPMainApp.js.hbc" "$P.new" && [ "$(sha "$P.new")" = "$PATCHED" ] &&
             chmod 644 "$P.new" && mv -f "$P.new" "$P" ||

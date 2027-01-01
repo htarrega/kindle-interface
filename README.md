@@ -8,15 +8,21 @@ Turns the Kindle into just your library: no Home, no store, no bottom bar. Amazo
 
 | Feature | Status |
 |---|---|
-| Starts in the library, without Home | Confirmed on the Kindle |
+| Starts in the library, without Home, store or bottom bar | Confirmed on the Kindle |
 | The reader still works | Confirmed on the Kindle |
+| Read / Unread buttons always visible, the active one filled | Confirmed on the Kindle |
+| Covers without the three dots or the downloaded mark (long press opens the menu) | Confirmed on the Kindle |
+| A cover image for one collection (optional) | Confirmed on the Kindle |
 | One-boot trial | Confirmed on the Kindle |
-| Keep, remove and emergency switch | Confirmed in the simulator only |
+| "All" button that clears the filters | Simulated, not confirmed on the Kindle |
+| Keep, remove, emergency switch and updating over a kept version | Confirmed in the simulator only |
 | Delete on-device documents without confirmation | Included, not confirmed on the Kindle |
 
 > **Warning:** with this patch, "Permanently delete" may delete without asking.
 
-The on-device check was done with the same patched app and the same boot logic, before the scripts and folders were renamed to English. The renamed scripts have only been run in the simulator.
+The on-device checks used the same patches and boot logic under earlier script names. The scripts as named here have only been run in the simulator.
+
+The first commit is the original interface, unchanged. Each later commit adds to it.
 
 ## How it works
 
@@ -35,6 +41,16 @@ bash tests/simulator.sh KPPMainApp.original.hbc KPPMainApp.js.hbc
 ```
 
 `build.sh` checks that the input is the 5.19.2 app and that the result is identical to the tested one.
+
+### A cover for a collection
+
+Amazon draws collections as grey boxes. To give one an image, copy a 333x500 JPEG to the Kindle and build with its path and the collection's id (`p_uuid` in `/var/local/cc.db`):
+
+```sh
+COVER_UUID=<collection id> COVER_IMAGE=/mnt/us/system/thumbnails/thumbnail_my_folder.jpg ./build.sh ...
+```
+
+The result has its own hash: put the one `build.sh` prints in `PATCHED`, in `kindle/interface.sh`. If the collection is missing from the library, check that its `p_isArchived` is 0.
 
 ## Install
 
