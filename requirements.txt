@@ -1,0 +1,3 @@
+# Python 3.13
+hbctool @ git+https://github.com/Sighery/hbctool.git@8f9bd718445abc4d1068f9cf9702f79f090fc74b
+kpp_patch @ git+https://github.com/KindleModding/KPP_Patch.git@62d92fcded1b30d4a55f395db01a1c63c2620ecf
