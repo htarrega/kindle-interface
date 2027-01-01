@@ -3,7 +3,7 @@
 # It is one more option in the header's own list: {filter_id: 'all', filter_val: 0}; 0 is what "Clear all" sends.
 from hbcedit import *
 
-_, listed, per_option = header()
+base, listed, per_option = header()
 
 # While listing the options, remember on the list itself whether any is selected
 I = code[per_option]
@@ -30,6 +30,25 @@ grow_function(h, listed, len(I) - 1, [
     ins('Call2', reg(1), reg(1), reg(0), reg(2)),
 ])
 print('all button: option, fids', per_option, listed)
+
+# The header draws nothing until it knows the width of every listed option. It measures them in an invisible
+# row built from Amazon's own options, so "All" has to be added to that row too.
+f = method(base, '_renderInvisibleFilterBarOptions')
+I = code[f]
+i = at(f, 'GetById', '_renderShowMoreOption')
+assert [x.instruction for x in I[i:i + 4]] == ['GetById', 'LoadConstUInt8', 'Call3', 'Call2']
+this, row, no, empty = val(I[i], 1), val(I[i + 3], 2), val(I[i + 2], 4), 10
+assert (this, row, no) == (9, 4, 6) and any(
+    x.instruction == 'LoadConstString' and val(x, 0) == empty and h.getString(val(x, 1))[0] == '' for x in I)
+grow_function(h, f, i + 4, [
+    ins('NewObject', reg(11)),
+    text(3, 'all'), put(11, 'filter_id', 3),
+    get(3, this, '_renderHeaderFilterOption'),
+    ins('Call4', reg(3), reg(3), reg(this), reg(11), reg(no), reg(empty)),
+    get(5, row, 'push'),
+    ins('Call2', reg(3), reg(5), reg(row), reg(3)),
+])
+print('all button: measured, fid', f)
 
 # Its name: a text the app already has in every language
 f = only(f for f in code if named(f) == 'formatFilterOptionName')

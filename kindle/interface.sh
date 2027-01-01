@@ -13,7 +13,7 @@ JOB=$R/etc/upstart/kindle-interface.conf
 LOG=$V/interface.log
 FB=$R/mnt/us/extensions/custom-screensaver/bin/fbink_hf
 ORIG=789c66aaeb37550042ca59e055a6d3ef2e849a49a31b017afcaaf9d93d8d8c48
-PATCHED=e714181ad8a39f37fd95dcde50cc43f39631d8935cd22dccd6b926dd3eee5141
+PATCHED=4157fc27667bfffc2156d69d0d9e6113a3e79d42139880f8d96cdbeb3ce26d5a
 
 log() { echo "$(date '+%Y-%m-%d %H:%M:%S') $*" >> "$LOG"; }
 say() { log "$1"; [ -x "$FB" ] && "$FB" -q -c -m -M -S 4 "$1" >/dev/null 2>&1; }
